@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+.glass {
+  background: color-mix(in oklab, rgb(23 23 23), transparent 35%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 18px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.subtle-grid {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 0
+    ),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.02) 1px, transparent 0);
+  background-size: 22px 22px, 64px 64px;
+  background-position: -2px -2px, -10px -10px;
+}
+
