@@ -31,7 +31,7 @@ const tabClass = (key: Severity | "all") =>
 </script>
 
 <template>
-  <GlassPanel class="flex h-full flex-col gap-3">
+  <GlassPanel class="flex h-[460px] flex-col gap-3">
     <div class="flex items-start justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 text-sm font-semibold">
@@ -55,7 +55,7 @@ const tabClass = (key: Severity | "all") =>
       </button>
     </div>
 
-    <div class="min-h-0 flex-1 overflow-auto rounded-2xl bg-neutral-900/35 ring-1 ring-white/5">
+    <div class="min-h-0 flex-1 overflow-y-auto rounded-2xl bg-neutral-900/35 ring-1 ring-white/5">
       <TransitionGroup name="log" tag="ul" class="divide-y divide-white/5">
         <li v-for="item in filtered" :key="item.id" class="px-4 py-3">
           <button

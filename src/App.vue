@@ -19,7 +19,7 @@ const monitor = useNetworkMonitor({ intervalMs: 2000, autostart: true });
           <template #side>
             <div class="grid gap-4">
               <IspComparison />
-              <EventLog class="min-h-[420px]" />
+              <EventLog />
             </div>
           </template>
         </NodeGrid>
@@ -29,4 +29,3 @@ const monitor = useNetworkMonitor({ intervalMs: 2000, autostart: true });
     <CriticalAlertOverlay />
   </div>
 </template>
-
