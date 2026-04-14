@@ -2,13 +2,15 @@
 import { ClipboardList } from "lucide-vue-next";
 import { computed, ref } from "vue";
 
+import EventDetailsOverlay from "@/components/EventDetailsOverlay.vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import SeverityPill from "@/components/SeverityPill.vue";
 import { useNetworkStore } from "@/stores/network";
-import type { Severity } from "@/types/network";
+import type { EventLogItem, Severity } from "@/types/network";
 
 const store = useNetworkStore();
 const filter = ref<Severity | "all">("all");
+const selected = ref<EventLogItem | null>(null);
 
 const filtered = computed(() => {
   if (filter.value === "all") return store.logs;
@@ -56,19 +58,28 @@ const tabClass = (key: Severity | "all") =>
     <div class="min-h-0 flex-1 overflow-auto rounded-2xl bg-neutral-900/35 ring-1 ring-white/5">
       <TransitionGroup name="log" tag="ul" class="divide-y divide-white/5">
         <li v-for="item in filtered" :key="item.id" class="px-4 py-3">
-          <div class="flex items-center gap-3">
-            <SeverityPill :severity="item.severity" />
-            <div class="min-w-0 flex-1">
-              <div class="truncate text-xs font-semibold text-neutral-200">{{ item.source }}</div>
-              <div class="mt-0.5 text-xs text-neutral-400">{{ item.message }}</div>
+          <button
+            type="button"
+            class="w-full rounded-xl p-2 text-left hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-white/20"
+            aria-haspopup="dialog"
+            @click="selected = item"
+          >
+            <div class="flex items-center gap-3">
+              <SeverityPill :severity="item.severity" />
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-xs font-semibold text-neutral-200">{{ item.source }}</div>
+                <div class="mt-0.5 text-xs text-neutral-400">{{ item.message }}</div>
+              </div>
+              <div class="shrink-0 text-[11px] text-neutral-500 tabular-nums">
+                {{ new Date(item.ts).toLocaleTimeString() }}
+              </div>
             </div>
-            <div class="shrink-0 text-[11px] text-neutral-500 tabular-nums">
-              {{ new Date(item.ts).toLocaleTimeString() }}
-            </div>
-          </div>
+          </button>
         </li>
       </TransitionGroup>
     </div>
+
+    <EventDetailsOverlay :item="selected" @close="selected = null" />
   </GlassPanel>
 </template>
 
